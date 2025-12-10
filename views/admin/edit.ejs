@@ -1,0 +1,9 @@
+<% layout('layout') -%>
+<h1>Editar producto</h1>
+<form method="POST" action="/admin/edit/<%= product.id %>">
+  <input name="name" value="<%= product.name %>" required>
+  <textarea name="description"><%= product.description %></textarea>
+  <input name="price" value="<%= product.price %>" required>
+  <input name="image" value="<%= product.image %>">
+  <button>Actualizar</button>
+</form>

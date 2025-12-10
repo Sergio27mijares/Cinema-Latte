@@ -1,0 +1,9 @@
+<% layout('layout') -%>
+<h1>Crear producto</h1>
+<form method="POST" action="/admin/create">
+  <input name="name" placeholder="Nombre" required>
+  <textarea name="description" placeholder="Descripción"></textarea>
+  <input name="price" placeholder="Precio" required>
+  <input name="image" placeholder="nombre-de-imagen.png">
+  <button>Crear</button>
+</form>

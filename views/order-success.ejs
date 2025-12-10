@@ -1,0 +1,76 @@
+<div style="max-width: 800px; margin: 0 auto; padding: 20px; text-align: center;">
+  <div style="background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 40px;">
+    <div style="font-size: 80px; margin-bottom: 20px;">✅</div>
+    <h1 style="color: #27ae60; margin-bottom: 20px;">¡Pago Exitoso!</h1>
+    <p style="font-size: 18px; color: #666; margin-bottom: 30px;">
+      Tu orden ha sido procesada correctamente.
+    </p>
+    
+    <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin-bottom: 30px; text-align: left;">
+      <h2 style="color: #333; margin-bottom: 20px; border-bottom: 2px solid #667eea; padding-bottom: 10px;">
+        📋 Detalles de la Orden
+      </h2>
+      
+      <div style="margin-bottom: 15px;">
+        <strong>Número de Orden:</strong> #<%= order.id %>
+      </div>
+      <div style="margin-bottom: 15px;">
+        <strong>Estado:</strong> 
+        <span style="background: #27ae60; color: white; padding: 5px 10px; border-radius: 5px;">
+          <%= order.status === 'paid' ? 'Pagado' : order.status %>
+        </span>
+      </div>
+      <div style="margin-bottom: 15px;">
+        <strong>Cliente:</strong> <%= order.customerName %>
+      </div>
+      <div style="margin-bottom: 15px;">
+        <strong>Email:</strong> <%= order.customerEmail %>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <strong>Fecha:</strong> <%= new Date(order.createdAt).toLocaleDateString('es-ES') %>
+      </div>
+      
+      <h3 style="color: #333; margin: 20px 0 15px 0; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+        Productos
+      </h3>
+      
+      <% order.OrderItems.forEach(item => { %>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+          <div>
+            <div style="font-weight: bold;"><%= item.productName %></div>
+            <div style="color: #666; font-size: 14px;">Cantidad: <%= item.quantity %> × $<%= item.price.toFixed(2) %></div>
+          </div>
+          <div style="font-weight: bold; color: #667eea;">
+            $<%= (item.quantity * item.price).toFixed(2) %>
+          </div>
+        </div>
+      <% }); %>
+      
+      <div style="padding-top: 15px; margin-top: 15px; border-top: 2px solid #667eea;">
+        <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold;">
+          <span>Total Pagado:</span>
+          <span style="color: #27ae60;">$<%= order.total.toFixed(2) %></span>
+        </div>
+      </div>
+    </div>
+    
+    <div style="display: flex; gap: 15px; justify-content: center;">
+      <a href="/" style="background:#667eea; color:white; padding:12px 30px; text-decoration:none; border-radius:5px; display:inline-block; transition: background 0.3s;"
+         onmouseover="this.style.background='#5568d3'" 
+         onmouseout="this.style.background='#667eea'">
+        🏠 Volver al inicio
+      </a>
+      <a href="/products" style="background:#27ae60; color:white; padding:12px 30px; text-decoration:none; border-radius:5px; display:inline-block; transition: background 0.3s;"
+         onmouseover="this.style.background='#229954'" 
+         onmouseout="this.style.background='#27ae60'">
+        🛍️ Seguir comprando
+      </a>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #e8f4f8; border-radius: 8px;">
+      <p style="color: #555; margin: 0;">
+        📧 Te hemos enviado un correo de confirmación a <strong><%= order.customerEmail %></strong>
+      </p>
+    </div>
+  </div>
+</div>

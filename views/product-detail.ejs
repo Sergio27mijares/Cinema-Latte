@@ -1,0 +1,13 @@
+<!-- filepath: c:\Users\sergi\Downloads\CINEMALATTE_GEEK\views\product-detail.ejs -->
+<h1><%= product.name %></h1>
+<div class="product-detail">
+  <img src="/public/images/<%= product.image %>" alt="<%= product.name %>" style="max-width: 400px;">
+  <p><%= product.description %></p>
+  <p class="price"><strong>Precio: $<%= product.price %></strong></p>
+  <form method="POST" action="/cart/add">
+    <input type="hidden" name="productId" value="<%= product.id %>">
+    <input type="number" name="quantity" value="1" min="1" required>
+    <button type="submit">Agregar al carrito</button>
+  </form>
+  <a href="/">← Volver</a>
+</div>

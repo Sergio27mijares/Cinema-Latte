@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cinemalatte</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+  <header>
+    <img src="/public/images/logo.png" alt="logo" style="height:60px;">
+    <nav>
+      <a href="/">Home</a> | <a href="/products">Productos</a> | <% if(!user){ %> <a href="/login">Login</a> <% } else { %> <a href="/logout">Logout</a> <% } %>
+    </nav>
+  </header>
+  <main>
+    <% if(success && success.length) { %>
+      <div class="flash success"><%= success %></div>
+    <% } %>
+    <% if(error && error.length) { %>
+      <div class="flash error"><%= error %></div>
+    <% } %>
+    <%- body %>
+  </main>
+  <footer>Cinemalatte - Cafetería Geek</footer>
+</body>
+</html>
